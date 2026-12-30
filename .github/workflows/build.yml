@@ -24,17 +24,10 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          # Falls back to a downloaded Gradle if gradlew is missing
-          gradle-version: wrapper
+          gradle-version: '8.8'
 
       - name: Build with Gradle
-        run: |
-          if [ -f "./gradlew" ]; then
-            chmod +x gradlew
-            ./gradlew build
-          else
-            gradle build
-          fi
+        run: gradle build
 
       - name: Upload built mod JARs
         uses: actions/upload-artifact@v4
